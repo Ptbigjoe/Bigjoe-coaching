@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Henrik Shoulder Comeback</title>
+<style>
+/* VOICE: coach's clipboard, calm and direct, safety first
+   IDEA: the physio's rehab sheet turned into a gym card: what to do today, what to protect
+   PICTURE: today's session with a drawn figure per exercise; recovery tab has a body map and phase timeline
+   COLOUR and TYPE: Joe's "Ida template": navy, teal, effort pills, red for protect; Arial
+   LAYOUT: header, then tabs, then content in one column; stacks on phones */
+:root{color-scheme:dark;--bg:#0b1628;--panel:#13233d;--panel2:#1a2e4f;--line:#26406a;--ink:#eef4fb;--mute:#9fb3cc;--teal:#14b8a6;--amber:#f5b83d;--red:#ef5d5d;--green:#4ade80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px max(4vw,14px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:860px;margin:0 auto}
+h1{font-size:22px;margin:0;line-height:1.15}
+h1 small{display:block;font-size:13px;color:var(--mute);font-weight:400;margin-top:3px}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg button{border:0;background:none;color:var(--mute);padding:8px 14px;border-radius:999px;min-height:40px}
+.seg button.on{background:var(--teal);color:#04201c;font-weight:700}
+nav{display:flex;gap:6px;max-width:860px;margin:12px auto 0;overflow-x:auto}
+nav button{flex:1 0 auto;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;padding:0 14px}
+nav button.on{background:var(--panel2);border-color:var(--teal);box-shadow:inset 0 -3px 0 var(--teal)}
+main{max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:18px;margin:0 0 10px}
+.banner{background:#3d1717;border:1px solid #6b2525;color:#ffd9d9;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.banner b{color:#fff}
+.days{display:flex;gap:8px;margin-bottom:14px}
+.days button{flex:1;min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:700}
+.days button.on{background:var(--panel2);border-color:var(--teal);box-shadow:inset 0 -3px 0 var(--teal)}
+.days small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+label.rng{display:block;font-size:15px;color:var(--mute)}
+label.rng output{float:right;color:var(--ink);font-weight:700;font-size:18px}
+input[type=range]{width:100%;accent-color:var(--teal);min-height:40px}
+.flag{margin-top:8px;padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px}
+.ok{background:#0f3a2a;color:var(--green)}.mon{background:#3b2f12;color:var(--amber)}.red{background:#3d1717;color:var(--red)}
+.ex{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ex:first-child{border-top:0;padding-top:0}
+.ex svg{width:76px;height:76px;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
+.nm{font-weight:700;font-size:16px}
+.rx{color:var(--mute);font-size:14px;margin:2px 0 6px}
+.cue{font-size:14px;margin:0 0 8px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px;vertical-align:1px}
+.p-easy{background:#123d2a;color:var(--green)}.p-steady{background:#0f3a36;color:var(--teal)}.p-hard{background:#3b2f12;color:var(--amber)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.set{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--mute);font-weight:700}
+.set.done{background:var(--teal);border-color:var(--teal);color:#04201c}
+.kg{width:84px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff3b0;color:#1a1a1a;padding:0 10px;font-size:16px}
+.vid{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--panel2);color:var(--teal);text-decoration:none;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.btn{min-height:50px;width:100%;border:0;border-radius:12px;background:var(--teal);color:#04201c;font-weight:700;font-size:17px}
+.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);width:auto;padding:0 16px;font-size:15px;min-height:44px}
+.tl{position:relative;margin:26px 0 8px}
+.bar{display:grid;grid-template-columns:6fr 6fr 12fr 6fr;gap:3px;height:16px}
+.bar span{border-radius:4px}
+.lab{display:grid;grid-template-columns:6fr 6fr 12fr 6fr;gap:3px;font-size:12px;color:var(--mute);margin-top:6px}
+.lab b{display:block;color:var(--ink);font-size:13px}
+.you{position:absolute;top:-24px;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;text-align:center}
+.you::after{content:"";display:block;margin:2px auto 0;width:3px;height:30px;background:var(--teal);border-radius:2px}
+.ph{padding:12px 0;border-top:1px solid var(--line)}
+.ph h3{margin:0 0 4px;font-size:15px}
+.ph.now h3{color:var(--teal)}
+.ph p{margin:0;color:var(--mute);font-size:14px}
+.map{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:16px;align-items:center}
+.map svg{width:100%;height:auto;max-height:320px}
+.key{list-style:none;padding:0;margin:0}
+.key li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px}
+.key i{flex:none;width:16px;height:16px;border-radius:4px;margin-top:3px}
+ul.rules{margin:0;padding-left:20px}ul.rules li{margin:6px 0}
+.log{width:100%;border-collapse:collapse;font-size:14px}
+.log th,.log td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.log td.n{text-align:right;white-space:nowrap}
+.empty{color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.ex{grid-template-columns:124px minmax(0,1fr)}
+.pics{display:flex;flex-direction:column;gap:6px}
+.pics svg{width:124px;height:auto;background:var(--bg);border-radius:12px;border:1px solid var(--line)}
+.ex .pics svg:first-child{height:76px}
+.mus{font-size:14px;font-weight:700;color:var(--teal);margin:0 0 6px}
+.stl{font-size:13px;color:var(--mute);font-weight:400;margin:0 0 6px}
+.stages button small{color:var(--teal)}
+.sname{font-size:20px;margin:4px 0 12px}
+.gate{border-color:#6b5420;background:#2a2412}
+.chk{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--amber);background:none;color:var(--amber);font-weight:700;width:100%}
+.chk.on{background:var(--teal);border-color:var(--teal);color:#04201c}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media(max-width:520px){.map{grid-template-columns:1fr}.map svg{max-height:260px}.lab{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.set{transition:background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1 id="ttl">Henrik · Shoulder comeback<small id="sub"></small></h1>
+    <div class="seg" id="lang"><button data-l="en">EN</button><button data-l="da">DA</button></div>
+  </div>
+  <nav id="tabs"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+{
+const SURGERY = new Date('2026-09-23T12:00:00');
+const L = {
+ en:{title:'Henrik · Shoulder comeback',sub:(w,pw,d)=>d>0?`Program starts Fri 18 Dec · ${d} day${d===1?'':'s'} to go · Week ${w} since surgery`:`Program week ${pw} · Week ${w} since surgery · PT Big Joe`,startT:d=>`Your program starts Friday 18 December, ${d} day${d===1?'':'s'} from now.`,startP:'Start with Session A of stage 1. Stage 2 unlocks after your 3-month check with the surgeon.',tabs:['Train','Recovery','Rules','Log'],
+  banner:'<b>Left shoulder is protected.</b> No pressing, no hanging, nothing overhead, no weight in the left hand beyond what is listed. Your physio\'s shoulder exercises always come first.',
+  check:'Check-in before you start',pain:'Left shoulder pain right now (0–10)',
+  f0:'Green: train as planned.',f1:'Amber: do the legs and right arm only. Skip the left-arm exercise and go lighter.',f2:'Red: skip today. Rest and tell your physio.',
+  sessA:'Session A',sessB:'Session B',sA:'Legs + right arm',sB:'Single leg + core',freq:'Train 2–3 times a week, alternating A and B. Rest at least one day between sessions.',
+  watch:'▶ Watch how',cleared:'Cleared to start this stage',notyet:'Not cleared yet: preview only',prev:'Preview: you reach this stage in week ',prog:'How to build up: when you hit the top of the rep range on every set with good form and shoulder pain at 2 or below, add 2.5–5 kg next time. Left-arm work goes up last and slowest.',stageL:'Your plan',mWork:'Muscles worked',mLight:'Left arm, light only',mProt:'Protected (left pec + shoulder)',sets:'Sets',kg:'kg',finish:'Finish session',saved:'Saved to your log ✓',
+  easy:'Easy',steady:'Steady',hard:'Hard',
+  recT:'Where you are in the recovery (weeks)',you:'You',bodyT:'What to train, what to protect',
+  k1:'Train hard: legs, hips, right arm',k2:'Train carefully: core, no weight on the left arm',k3:'Light only: left elbow and hand',k4:'Protect: left chest and shoulder (repair)',
+  phases:[['Weeks 0–6','Protect the repair','Sling day and night. Passive shoulder movement only. Elbow and hand exercises.'],
+   ['Weeks 6–12','Get movement back','Passive, assisted and gentle active movement within the pain limit, never at the end of your range. Bands and pulley late in this phase, guided by your physio.'],
+   ['Weeks 12–24','Rebuild strength','Light resistance, many reps. Back to work and sport without overhead load. Starts after your 3-month check.'],
+   ['Week 24+','Back to full load','Gradually heavier training for strength, stability, endurance and power.']],
+  rulesT:'Not allowed yet',rules:['Bench press, push-ups, dips, flyes or any pressing, on either side','Planks or anything else on your hands, and leaning on your left arm','Pull-ups, hanging, or anything overhead','Barbell back squat (the bar position pulls the shoulder out and back)','Deadlifts, carries or heavy holds in the left hand','Rower, ski erg, air bike, battle ropes','Stretching the left arm outward, backward or rotating it out at end range'],
+  stopT:'Stop rule',stop:'Pulling or pain at the front of the left shoulder or armpit: stop that exercise right away. If it does not settle within the day, contact your physio.',
+  redT:'Call the hospital (Søernes Privathospital) if',red:['You feel or hear a sudden pop in the chest or shoulder','New bruising, swelling or a dent appears in the chest','The scar gets red, hot, leaks, or you get a fever'],
+  logT:'Session log',none:'No sessions logged yet. Tap "Finish session" after training.',lD:'Date',lS:'Session',lP:'Pain',lN:'Sets done',copy:'Copy log for Joe',copied:'Copied ✓',clear:'Clear log',sure:'Tap again to clear',
+  vidnote:'Videos open a YouTube search for each exercise. Joe can swap in his own clips.'},
+ da:{title:'Henrik · Skulder-comeback',sub:(w,pw,d)=>d>0?`Programmet starter fre. 18. dec · ${d} dag${d===1?'':'e'} tilbage · Uge ${w} efter operationen`:`Programuge ${pw} · Uge ${w} efter operationen · PT Big Joe`,startT:d=>`Dit program starter fredag d. 18. december, om ${d} dag${d===1?'':'e'}.`,startP:'Start med Træning A i fase 1. Fase 2 låses op efter 3-måneders-kontrollen hos kirurgen.',tabs:['Træning','Genoptræning','Regler','Log'],
+  banner:'<b>Venstre skulder skal beskyttes.</b> Ingen pres-øvelser, ingen hæng, intet over hovedet, ingen vægt i venstre hånd ud over det angivne. Din fysioterapeuts skulderøvelser kommer altid først.',
+  check:'Tjek ind før du starter',pain:'Smerte i venstre skulder lige nu (0–10)',
+  f0:'Grøn: træn som planlagt.',f1:'Gul: lav kun ben og højre arm. Spring venstre-arm-øvelsen over og tag lettere vægt.',f2:'Rød: spring træningen over i dag. Hvil og giv din fysioterapeut besked.',
+  sessA:'Træning A',sessB:'Træning B',sA:'Ben + højre arm',sB:'Et-bens + core',freq:'Træn 2–3 gange om ugen, skift mellem A og B. Mindst én hviledag mellem træningerne.',
+  watch:'▶ Se video',cleared:'Godkendt til at starte denne fase',notyet:'Ikke godkendt endnu: kun forhåndsvisning',prev:'Forhåndsvisning: du når denne fase i uge ',prog:'Sådan bygger du op: når du rammer toppen af gentagelserne i alle sæt med god teknik og skuldersmerte på 2 eller under, så læg 2,5–5 kg på næste gang. Venstre arm øges sidst og langsomst.',stageL:'Din plan',mWork:'Muskler du træner',mLight:'Venstre arm, kun let',mProt:'Beskyttet (ve. bryst + skulder)',sets:'Sæt',kg:'kg',finish:'Afslut træning',saved:'Gemt i din log ✓',
+  easy:'Let',steady:'Rolig',hard:'Hård',
+  recT:'Hvor du er i genoptræningen (uger)',you:'Dig',bodyT:'Hvad du træner, hvad du beskytter',
+  k1:'Træn hårdt: ben, hofter, højre arm',k2:'Træn forsigtigt: core, ingen vægt på venstre arm',k3:'Kun let: venstre albue og hånd',k4:'Beskyt: venstre bryst og skulder (operation)',
+  phases:[['Uge 0–6','Beskyt operationen','Slynge døgnet rundt. Kun passive skulderøvelser. Øvelser for albue og hånd.'],
+   ['Uge 6–12','Få bevægeligheden tilbage','Passiv, assisteret og forsigtig aktiv bevægelighed inden for smertegrænsen, aldrig i yderstillinger. Elastikker og trisse sidst i perioden, efter aftale med din fysioterapeut.'],
+   ['Uge 12–24','Genopbyg styrken','Let modstand, mange gentagelser. Tilbage til arbejde og sport uden overhead-belastning. Starter efter 3-måneders-kontrollen.'],
+   ['Uge 24+','Tilbage til fuld belastning','Gradvist tungere træning for styrke, stabilitet, udholdenhed og kraft.']],
+  rulesT:'Ikke tilladt endnu',rules:['Bænkpres, armstrækninger, dips, flyes eller andre pres-øvelser, på begge sider','Planke eller andet på hænderne, og at læne sig på venstre arm','Pull-ups, hæng eller noget over hovedet','Squat med stang på ryggen (stangen trækker skulderen ud og bagud)','Dødløft, bæreøvelser eller tunge greb i venstre hånd','Romaskine, ski erg, air bike, battle ropes','At strække venstre arm ud til siden, bagud eller udadrotere den i yderstilling'],
+  stopT:'Stopregel',stop:'Træk eller smerte foran i venstre skulder eller armhule: stop øvelsen med det samme. Hvis det ikke falder til ro samme dag, kontakt din fysioterapeut.',
+  redT:'Ring til Søernes Privathospital hvis',red:['Du mærker eller hører et pludseligt smæld i bryst eller skulder','Der kommer nyt blåt mærke, hævelse eller en fordybning i brystet','Arret bliver rødt, varmt, væsker, eller du får feber'],
+  logT:'Træningslog',none:'Ingen træninger logget endnu. Tryk "Afslut træning" efter træning.',lD:'Dato',lS:'Træning',lP:'Smerte',lN:'Sæt',copy:'Kopiér log til Joe',copied:'Kopieret ✓',clear:'Ryd log',sure:'Tryk igen for at rydde',
+  vidnote:'Videoerne åbner en YouTube-søgning for hver øvelse. Joe kan indsætte sine egne klip.'}
+};
+// [pose, en name, da name, sets, rx en, rx da, effort, cue en, cue da, video query]
+const S = {
+A:[
+ ['bike','Upright bike warm-up','Kondicykel opvarmning',0,'8 min','8 min','easy','Hands off the bars, or right hand only.','Slip styret, eller kun højre hånd.','upright stationary bike warm up'],
+ ['legpress','Leg press','Benpres',4,'4 × 8–10','4 × 8–10','hard','Feet hip-width, knees track over toes. Hold the right handle only.','Fødder i hoftebredde, knæ over tæer. Hold kun i højre håndtag.','leg press machine proper form'],
+ ['lunge','Walking lunge','Gående udfald',3,'3 × 10 per leg','3 × 10 pr. ben','steady','Bodyweight, or a dumbbell in the right hand only.','Kropsvægt, eller en håndvægt kun i højre hånd.','walking lunge proper form'],
+ ['legcurl','Lying leg curl','Liggende hasecurl',3,'3 × 10–12','3 × 10–12','hard','Rest the left arm by your side, not under your chest.','Lad venstre arm hvile langs siden, ikke under brystet.','lying leg curl machine form'],
+ ['legext','Leg extension','Benstræk',3,'3 × 12','3 × 12','steady','Pause 1 second at the top.','Hold 1 sekund i toppen.','leg extension machine form'],
+ ['backext','Back extension','Rygekstension',3,'3 × 12','3 × 12','steady','Arms by your sides. Squeeze glutes at the top.','Armene langs siden. Spænd ballerne i toppen.','45 degree back extension glutes form'],
+ ['row','Single-arm cable row, right','Et-arms kabelroning, højre',3,'3 × 10','3 × 10','steady','Standing. Left arm relaxed by your side.','Stående. Venstre arm afslappet langs siden.','standing single arm cable row'],
+ ['curl','Cable curl, right','Kabelcurl, højre',3,'3 × 12','3 × 12','steady','Elbow pinned to your side.','Albuen tæt ind til siden.','single arm cable bicep curl'],
+ ['pushdown','Cable pushdown, right','Triceps pushdown, højre',3,'3 × 12','3 × 12','steady','Elbow pinned, straighten fully.','Albuen tæt ind, stræk helt ud.','single arm cable tricep pushdown'],
+ ['leftcurl','Left arm: light curl','Venstre arm: let curl',2,'2 × 15, very light','2 × 15, meget let','easy','1–3 kg. Elbow stays by your side, no shoulder movement.','1–3 kg. Albuen bliver ved siden, ingen skulderbevægelse.','seated dumbbell elbow flexion rehab'],
+ ['deadbug','Dead bug, legs only','Dead bug, kun ben',3,'3 × 8 per side','3 × 8 pr. side','steady','Arms resting on the floor. Lower back stays down.','Armene hviler på gulvet. Lænden bliver i gulvet.','dead bug legs only core'],
+ ['bike','Bike intervals','Cykel-intervaller',0,'10 min: 30 s hard / 30 s easy','10 min: 30 sek hårdt / 30 sek let','hard','No arms. Seated the whole time.','Ingen arme. Siddende hele tiden.','stationary bike interval workout']],
+B:[
+ ['walk','Incline walk warm-up','Gang på skrå opvarmning',0,'8 min','8 min','easy','Don\'t hold the rails with the left hand.','Hold ikke i gelænderet med venstre hånd.','incline treadmill walk'],
+ ['bss','Bulgarian split squat','Bulgarsk split squat',3,'3 × 8 per leg','3 × 8 pr. ben','hard','Right hand on a rack for balance. No weight in the left hand.','Højre hånd på et stativ for balance. Ingen vægt i venstre hånd.','bulgarian split squat form'],
+ ['legpress','Single-leg leg press','Et-bens benpres',3,'3 × 10 per leg','3 × 10 pr. ben','hard','Light enough to control every rep.','Let nok til at styre hver gentagelse.','single leg leg press form'],
+ ['legext','Seated leg curl','Siddende hasecurl',3,'3 × 12','3 × 12','hard','Slow on the way back up.','Langsomt på vej op igen.','seated leg curl machine form'],
+ ['calf','Seated calf raise','Siddende tåhævning',3,'3 × 15','3 × 15','steady','Full stretch at the bottom, pause at the top.','Fuldt stræk i bunden, pause i toppen.','seated calf raise machine'],
+ ['pulldown','Kneeling single-arm pulldown, right','Knælende et-arms pulldown, højre',3,'3 × 10','3 × 10','steady','Right arm only. Left arm resting on your thigh.','Kun højre arm. Venstre arm hviler på låret.','kneeling single arm cable lat pulldown'],
+ ['curl','Hammer curl, right','Hammercurl, højre',3,'3 × 12','3 × 12','steady','Thumb up, elbow by your side.','Tommel op, albue ved siden.','dumbbell hammer curl form'],
+ ['pushdown','Cable kickback, right','Kabel kickback, højre',3,'3 × 12','3 × 12','steady','Hinge slightly, support yourself with the right side only.','Bøj let frem, støt dig kun med højre side.','single arm cable tricep kickback'],
+ ['leftcurl','Left hand: grip squeezes','Venstre hånd: håndgreb',2,'2 × 20','2 × 20','easy','Soft ball or putty. Arm resting in your lap.','Blød bold eller kit. Armen hviler i skødet.','hand grip strengthening putty exercises'],
+ ['sideplank','Side plank on right forearm','Sideplanke på højre underarm',3,'3 × 20–30 s','3 × 20–30 sek','steady','Left hand resting on your hip. Knees down if needed.','Venstre hånd hviler på hoften. Knæ i gulvet hvis nødvendigt.','side plank forearm knees form'],
+ ['walk','Incline walk finisher','Gang på skrå afslutning',0,'12 min, brisk','12 min, rask tempo','steady','Steep incline, steady breathing.','Stejl hældning, rolig vejrtrækning.','incline treadmill walk workout']]
+};
+// stick figures in a 100x100 box, facing right
+const P = {
+ bike:{h:[56,22],l:'46,60 54,30 M54,34 66,46 M46,60 62,66 60,82 M46,60 54,74 48,84',e:'<circle cx="54" cy="82" r="11"/><path d="M38,60h14 M66,46v-8"/>'},
+ legpress:{h:[18,36],l:'40,64 22,44 M26,48 38,56 M40,64 58,48 72,58',e:'<path d="M14,70 46,70 M30,70 20,40 M76,36 80,74"/>'},
+ lunge:{h:[50,16],l:'50,24 50,54 M50,54 66,70 66,88 M50,54 36,76 26,84 M50,30 54,50',e:'<rect x="50" y="50" width="8" height="5" rx="1"/><path d="M10,90h80"/>'},
+ legcurl:{h:[16,50],l:'24,54 60,54 M60,54 78,54 72,36',e:'<path d="M16,60h70 M30,60v20 M76,60v20"/><circle cx="72" cy="34" r="3"/>'},
+ legext:{h:[42,22],l:'42,30 42,60 M42,60 64,60 82,50 M42,36 50,52',e:'<path d="M32,64h36 M36,64v22 M64,64v22 M34,30v34"/>'},
+ backext:{h:[18,46],l:'26,48 50,56 M50,56 84,74 M30,50 40,58',e:'<path d="M44,62 56,62 M50,62 60,90 M78,80 88,80"/>'},
+ row:{h:[44,16],l:'44,24 46,56 M46,56 40,88 M46,56 54,88 M44,30 58,38 52,42',e:'<path d="M52,42 88,42 M88,14v76 M10,90h86"/>'},
+ curl:{h:[46,16],l:'46,24 46,56 M46,56 40,88 M46,56 52,88 M46,30 50,48 60,36',e:'<path d="M60,36 76,88 M10,90h80"/>'},
+ pushdown:{h:[46,16],l:'46,24 46,56 M46,56 40,88 M46,56 52,88 M46,30 54,46 56,60',e:'<path d="M56,60 66,10 M10,90h80"/>'},
+ leftcurl:{h:[40,22],l:'40,30 40,60 M40,60 62,60 62,84 M40,36 44,54 56,46',e:'<path d="M30,64h40 M34,64v22"/><rect x="54" y="42" width="8" height="5" rx="1"/>',warn:1},
+ deadbug:{h:[16,70],l:'24,72 58,72 M58,72 64,54 80,54 M58,72 88,68 M28,72 40,78',e:'<path d="M8,80h86"/>'},
+ sideplank:{h:[24,56],l:'30,62 84,80 M30,62 32,80 44,80',e:'<path d="M8,82h86"/>'},
+ walk:{h:[48,16],l:'48,24 50,56 M50,56 58,84 M50,56 42,86 M48,30 56,46',e:'<path d="M10,92 92,80"/>'},
+ bss:{h:[54,16],l:'54,24 54,56 M54,56 66,72 66,88 M54,56 38,70 24,62 M54,30 62,44',e:'<path d="M14,64h18 M18,64v26 M10,90h80 M66,40v50"/>'},
+ calf:{h:[40,22],l:'40,30 40,60 M40,60 62,60 62,80 66,84 M40,36 52,56',e:'<path d="M30,64h22 M34,64v22 M56,58h14 M58,84h16"/>'},
+ pulldown:{h:[50,26],l:'50,34 50,62 M50,62 58,80 44,82 M50,40 58,26 60,14',e:'<path d="M60,14 66,4 M10,84h80"/>'}
+};
+const MUS = {'Upright bike warm-up': 'quads,glutes,calves',
+ 'Leg press': 'quads,glutes',
+ 'Walking lunge': 'quads,glutes,hams',
+ 'Lying leg curl': 'hams,calves',
+ 'Leg extension': 'quads',
+ 'Back extension': 'lowback,glutes,hams',
+ 'Single-arm cable row, right': 'lats:r,upback:r,biceps:r',
+ 'Cable curl, right': 'biceps:r,forearm:r',
+ 'Cable pushdown, right': 'triceps:r',
+ 'Left arm: light curl': 'biceps:l,forearm:l',
+ 'Dead bug, legs only': 'abs,obliques',
+ 'Bike intervals': 'quads,glutes,hams,calves',
+ 'Incline walk warm-up': 'glutes,calves,hams',
+ 'Bulgarian split squat': 'quads,glutes',
+ 'Single-leg leg press': 'quads,glutes',
+ 'Seated leg curl': 'hams',
+ 'Seated calf raise': 'calves',
+ 'Kneeling single-arm pulldown, right': 'lats:r,biceps:r',
+ 'Hammer curl, right': 'biceps:r,forearm:r',
+ 'Cable kickback, right': 'triceps:r',
+ 'Left hand: grip squeezes': 'forearm:l',
+ 'Side plank on right forearm': 'obliques,abs',
+ 'Incline walk finisher': 'glutes,calves,hams'};
+const MN = {en:{quads:'Quads',glutes:'Glutes',hams:'Hamstrings',calves:'Calves',lowback:'Lower back',lats:'Lats',upback:'Upper back',biceps:'Biceps',triceps:'Triceps',forearm:'Forearm',abs:'Abs',obliques:'Obliques',r:'right',l:'left'},
+ da:{quads:'Lårforside',glutes:'Balder',hams:'Haser',calves:'Lægge',lowback:'Lænd',lats:'Brede rygmuskel',upback:'Øvre ryg',biceps:'Biceps',triceps:'Triceps',forearm:'Underarm',abs:'Mavemuskler',obliques:'Skrå mavemuskler',r:'højre',l:'venstre'}};
+// muscle shapes: [muscle, side, view, cx, cy, rx, ry]  front figure centred x=30 (his right = viewer left), back figure x=90 (his right = viewer right)
+const SH = [
+ ['delt','r','f',19,20,4,4],['delt','l','f',41,20,4,4],['pec','r','f',25,25,5,4],['pec','l','f',35,25,5,4],
+ ['biceps','r','f',16,31,2.6,6],['biceps','l','f',44,31,2.6,6],['forearm','r','f',14,44,2.4,6],['forearm','l','f',46,44,2.4,6],
+ ['abs','b','f',30,38,4,8],['obliques','r','f',23.5,39,2,6],['obliques','l','f',36.5,39,2,6],
+ ['quads','r','f',25,64,4.5,11],['quads','l','f',35,64,4.5,11],['shin','r','f',25,89,2.6,8],['shin','l','f',35,89,2.6,8],
+ ['delt','r','b',101,20,4,4],['delt','l','b',79,20,4,4],['upback','r','b',94,24,4,5],['upback','l','b',86,24,4,5],
+ ['lats','r','b',96,35,4,7],['lats','l','b',84,35,4,7],['triceps','r','b',104,31,2.6,6],['triceps','l','b',76,31,2.6,6],
+ ['forearm','r','b',106,44,2.4,6],['forearm','l','b',74,44,2.4,6],['lowback','b','b',90,44,4,5],
+ ['glutes','r','b',94.5,56,5,5],['glutes','l','b',85.5,56,5,5],['hams','r','b',95,71,4,9],['hams','l','b',85,71,4,9],
+ ['calves','r','b',95,89,3.5,7],['calves','l','b',85,89,3.5,7]];
+const parseM = k => (MUS[k]||'').split(',').filter(Boolean).map(x=>{const [m,s]=x.split(':');return {m,s:s||'b'};});
+function musMap(k){
+  const on = parseM(k);
+  const hit = (m,side) => on.find(o=>o.m===m && (o.s==='b'||side==='b'||o.s===side));
+  const base = `<g fill="#1c3152"><circle cx="30" cy="8" r="6"/><circle cx="90" cy="8" r="6"/><rect x="20" y="16" width="20" height="38" rx="6"/><rect x="80" y="16" width="20" height="38" rx="6"/><rect x="21" y="52" width="18" height="50" rx="5"/><rect x="81" y="52" width="18" height="50" rx="5"/><rect x="12" y="18" width="7" height="34" rx="3"/><rect x="41" y="18" width="7" height="34" rx="3"/><rect x="72" y="18" width="7" height="34" rx="3"/><rect x="101" y="18" width="7" height="34" rx="3"/></g>`;
+  const shapes = SH.map(([m,side,v,cx,cy,rx,ry])=>{
+    const h = hit(m,side); const prot = side==='l' && (m==='pec'||m==='delt');
+    const fill = h ? (h.s==='l'?'#f5b83d':'#14b8a6') : prot ? '#5a2020' : '#2a4670';
+    const stroke = prot ? ' stroke="#ef5d5d" stroke-width="1.2"' : '';
+    return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}"${stroke}/>`;
+  }).join('');
+  return `<svg class="mm" viewBox="0 0 120 106" aria-hidden="true">${base}${shapes}</svg>`;
+}
+const musText = (k,lang) => parseM(k).map(o=>MN[lang][o.m]+(o.s==='b'?'':` (${MN[lang][o.s]})`)).join(' · ');
+// Stage 1 sessions keep the original rows (S1A, S1B). Row: [pose, en, da, sets, rx en, rx da, effort, cue en, cue da, video query]
+const STAGES = [
+ {from:1,to:12,tab:{en:'Stage 1',da:'Fase 1'},name:{en:'Stage 1 · Protect and move',da:'Fase 1 · Beskyt og bevæg'},gate:null,
+  banner:{en:'<b>Left shoulder is protected.</b> No pressing, no hanging, nothing overhead, no weight in the left hand beyond what is listed. Your physio\'s shoulder exercises always come first.',
+          da:'<b>Venstre skulder skal beskyttes.</b> Ingen pres-øvelser, ingen hæng, intet over hovedet, ingen vægt i venstre hånd ud over det angivne. Din fysioterapeuts skulderøvelser kommer altid først.'},
+  no:{en:['Bench press, push-ups, dips, flyes or any pressing, on either side','Planks or anything else on your hands, and leaning on your left arm','Pull-ups, hanging, or anything overhead','Barbell back squat (the bar position pulls the shoulder out and back)','Deadlifts, carries or heavy holds in the left hand','Rower, ski erg, air bike, battle ropes','Stretching the left arm outward, backward or rotating it out at end range'],
+      da:['Bænkpres, armstrækninger, dips, flyes eller andre pres-øvelser, på begge sider','Planke eller andet på hænderne, og at læne sig på venstre arm','Pull-ups, hæng eller noget over hovedet','Squat med stang på ryggen (stangen trækker skulderen ud og bagud)','Dødløft, bæreøvelser eller tunge greb i venstre hånd','Romaskine, ski erg, air bike, battle ropes','At strække venstre arm ud til siden, bagud eller udadrotere den i yderstilling']},
+  A:'S1A',B:'S1B'},
+ {from:13,to:16,tab:{en:'Stage 2',da:'Fase 2'},name:{en:'Stage 2 · Light strength, many reps',da:'Fase 2 · Let styrke, mange gentagelser'},
+  gate:{en:'Starts after your 3-month check with the surgeon (around 23 December). Tick when you\'re cleared.',da:'Starter efter 3-måneders-kontrollen hos kirurgen (omkring 23. december). Sæt flueben når du er godkendt.'},
+  banner:{en:'<b>Left arm is back in the gym, but light.</b> Left-arm work is easy effort, 15–20 reps, below shoulder height. Legs and right side keep getting heavier.',
+          da:'<b>Venstre arm er tilbage i træningen, men let.</b> Venstre-arm-øvelser er lette, 15–20 gentagelser, under skulderhøjde. Ben og højre side bliver ved med at blive tungere.'},
+  no:{en:['Bench press, push-ups, dips, flyes or any pressing','Pull-ups, hanging, or anything overhead','Barbell back squat','Deadlifts or heavy holds in the left hand','Rower, ski erg, air bike, battle ropes','End-range stretching of the left arm outward or backward'],
+      da:['Bænkpres, armstrækninger, dips, flyes eller andre pres-øvelser','Pull-ups, hæng eller noget over hovedet','Squat med stang på ryggen','Dødløft eller tunge greb i venstre hånd','Romaskine, ski erg, air bike, battle ropes','Udstrækning af venstre arm i yderstilling ud til siden eller bagud']},
+  A:[
+   ['bike','Upright bike warm-up','Kondicykel opvarmning',0,'8 min','8 min','easy','Both hands on the bars now, relaxed grip.','Begge hænder på styret nu, løst greb.','upright stationary bike warm up'],
+   ['band','Band external rotation, left','Elastik udadrotation, venstre',2,'2 × 15–20','2 × 15–20','easy','Elbow at your side with a towel under it. Rotate out only as far as is pain-free.','Albuen ind til siden med et håndklæde. Roter kun ud så langt det er smertefrit.','band external rotation elbow at side towel'],
+   ['band','Band internal rotation, left','Elastik indadrotation, venstre',2,'2 × 15–20','2 × 15–20','easy','Elbow at your side. Light band: this is the first gentle work for the repaired muscle.','Albuen ind til siden. Let elastik: det er det første blide arbejde for den opererede muskel.','band internal rotation elbow at side'],
+   ['squat','Hack squat','Hack squat',4,'4 × 8','4 × 8','hard','Shoulders under the pads, hands resting on the handles, no pulling.','Skuldrene under puderne, hænderne hviler på håndtagene, intet træk.','hack squat machine form'],
+   ['hinge','Single-arm dumbbell RDL, right hand','Et-arms rumænsk dødløft, højre hånd',3,'3 × 10','3 × 10','hard','Dumbbell in the right hand. Hips back, flat back.','Håndvægt i højre hånd. Hofterne bagud, lige ryg.','single arm dumbbell romanian deadlift'],
+   ['legcurl','Lying leg curl','Liggende hasecurl',3,'3 × 10','3 × 10','hard','Add weight when all reps feel smooth.','Øg vægten når alle gentagelser føles lette.','lying leg curl machine form'],
+   ['row','Seated cable row, both arms, light','Siddende kabelroning, begge arme, let',3,'3 × 15','3 × 15','easy','Pick the weight for the left arm. Stop at your sides, don\'t pull elbows behind you.','Vælg vægten efter venstre arm. Stop ved siden, træk ikke albuerne bag dig.','seated cable row form'],
+   ['curl','Cable curl, both arms, light','Kabelcurl, begge arme, let',2,'2 × 15','2 × 15','easy','Elbows at your sides.','Albuerne ind til siden.','cable bicep curl both arms'],
+   ['pushdown','Rope pushdown, both arms, light','Reb pushdown, begge arme, let',2,'2 × 15','2 × 15','easy','Elbows at your sides.','Albuerne ind til siden.','rope tricep pushdown form'],
+   ['deadbug','Dead bug, arms pointing up','Dead bug, armene peger op',3,'3 × 8 per side','3 × 8 pr. side','steady','Arms stay pointing at the ceiling, only the legs move.','Armene peger mod loftet, kun benene bevæger sig.','dead bug core exercise'],
+   ['bike','Bike intervals','Cykel-intervaller',0,'12 min: 30 s hard / 30 s easy','12 min: 30 sek hårdt / 30 sek let','hard','Seated the whole time.','Siddende hele tiden.','stationary bike interval workout']],
+  B:[
+   ['walk','Incline walk warm-up','Gang på skrå opvarmning',0,'8 min','8 min','easy','Brisk pace.','Rask tempo.','incline treadmill walk'],
+   ['row','Band row, both arms','Elastik roning, begge arme',2,'2 × 20','2 × 20','easy','Squeeze shoulder blades together, elbows stop at your sides.','Klem skulderbladene sammen, albuerne stopper ved siden.','resistance band row standing'],
+   ['raise','Scaption to shoulder height','Armløft til skulderhøjde',2,'2 × 15, 0–1 kg','2 × 15, 0–1 kg','easy','Thumbs up, arms slightly forward. Never above shoulder height.','Tommel op, armene let fremad. Aldrig over skulderhøjde.','scaption exercise shoulder rehab'],
+   ['bss','Bulgarian split squat','Bulgarsk split squat',4,'4 × 8 per leg','4 × 8 pr. ben','hard','Dumbbell in the right hand, left hand free for balance.','Håndvægt i højre hånd, venstre hånd fri til balance.','bulgarian split squat dumbbell'],
+   ['bridge','Hip thrust machine','Hip thrust maskine',3,'3 × 10','3 × 10','hard','Pause 2 seconds at the top. No machine: single-leg glute bridge.','Hold 2 sekunder i toppen. Ingen maskine: et-bens glute bridge.','hip thrust machine form'],
+   ['calf','Seated calf raise','Siddende tåhævning',3,'3 × 15','3 × 15','steady','Heavier than stage 1.','Tungere end fase 1.','seated calf raise machine'],
+   ['pulldown','Kneeling single-arm pulldown, right','Knælende et-arms pulldown, højre',3,'3 × 10','3 × 10','hard','Right arm only. Push the weight up.','Kun højre arm. Øg vægten.','kneeling single arm cable lat pulldown'],
+   ['curl','Hammer curl, both arms','Hammercurl, begge arme',2,'2 × 15','2 × 15','easy','Left dumbbell light, right as normal.','Venstre håndvægt let, højre som normalt.','dumbbell hammer curl form'],
+   ['sideplank','Side plank on right forearm','Sideplanke på højre underarm',3,'3 × 30–40 s','3 × 30–40 sek','steady','Legs straight now.','Strakte ben nu.','side plank forearm form'],
+   ['walk','Incline walk finisher','Gang på skrå afslutning',0,'15 min, brisk','15 min, rask tempo','steady','Steep incline.','Stejl hældning.','incline treadmill walk workout']]},
+ {from:17,to:24,tab:{en:'Stage 3',da:'Fase 3'},name:{en:'Stage 3 · Build strength',da:'Fase 3 · Opbyg styrke'},
+  gate:{en:'Starts when your physio agrees the left arm is ready for more load. Tick when you\'re cleared.',da:'Starter når din fysioterapeut siger at venstre arm er klar til mere belastning. Sæt flueben når du er godkendt.'},
+  banner:{en:'<b>Building back up.</b> Pressing starts again with wall push-ups only. Progress slowly: if the left side lags, the left side sets the pace.',
+          da:'<b>Vi bygger op igen.</b> Pres-øvelser starter igen, kun med armstrækninger mod væggen. Gå langsomt frem: hvis venstre side halter, bestemmer venstre side tempoet.'},
+  no:{en:['Bench press, dips, flyes (wall and incline push-ups are fine)','Pull-ups, hanging, and pressing or lifting overhead','Barbell back squat','Max lifts or heavy singles','Battle ropes and ski erg until your physio says yes'],
+      da:['Bænkpres, dips, flyes (armstrækninger mod væg og skråt er fint)','Pull-ups, hæng, og pres eller løft over hovedet','Squat med stang på ryggen','Maksløft eller tunge enkeltløft','Battle ropes og ski erg indtil fysioterapeuten siger ja']},
+  A:[
+   ['bike','Upright bike warm-up','Kondicykel opvarmning',0,'8 min','8 min','easy','Easy pace.','Roligt tempo.','upright stationary bike warm up'],
+   ['band','Band external rotation, left','Elastik udadrotation, venstre',2,'2 × 15','2 × 15','steady','Stronger band than stage 2.','Stærkere elastik end fase 2.','band external rotation elbow at side towel'],
+   ['hinge','Trap bar deadlift','Trap bar dødløft',4,'4 × 6–8','4 × 6–8','hard','Start light and add weight each week. Stop if you feel pulling in your left armpit.','Start let og øg vægten hver uge. Stop hvis det trækker i venstre armhule.','trap bar deadlift form'],
+   ['legpress','Leg press','Benpres',3,'3 × 10','3 × 10','hard','Heavy. Both hands on the handles now.','Tungt. Begge hænder på håndtagene nu.','leg press machine proper form'],
+   ['wallpush','Wall push-up','Armstrækning mod væg',3,'3 × 12','3 × 12','easy','Hands at chest height, elbows at 45°. Don\'t sink your chest past your hands.','Hænder i brysthøjde, albuer i 45°. Lad ikke brystet gå forbi hænderne.','wall push up form'],
+   ['row','Seated cable row, both arms','Siddende kabelroning, begge arme',3,'3 × 12','3 × 12','steady','Pick the weight for the left arm.','Vælg vægten efter venstre arm.','seated cable row form'],
+   ['lunge','Reverse lunge, dumbbells','Bagudgående udfald, håndvægte',3,'3 × 10 per leg','3 × 10 pr. ben','hard','Light dumbbell in the left hand, heavier in the right is fine.','Let håndvægt i venstre hånd, tungere i højre er fint.','reverse lunge dumbbells form'],
+   ['pallof','Half-kneeling Pallof press','Halvknælende Pallof press',3,'3 × 10 per side','3 × 10 pr. side','steady','Light band. Press straight out and hold 2 seconds.','Let elastik. Pres lige ud og hold 2 sekunder.','half kneeling pallof press'],
+   ['bike','Bike intervals','Cykel-intervaller',0,'15 min: 30 s hard / 30 s easy','15 min: 30 sek hårdt / 30 sek let','hard','Seated or standing.','Siddende eller stående.','stationary bike interval workout']],
+  B:[
+   ['walk','Incline walk warm-up','Gang på skrå opvarmning',0,'8 min','8 min','easy','Brisk pace.','Rask tempo.','incline treadmill walk'],
+   ['raise','Scaption to shoulder height','Armløft til skulderhøjde',2,'2 × 15, 1–2 kg','2 × 15, 1–2 kg','steady','Still never above shoulder height.','Stadig aldrig over skulderhøjde.','scaption exercise shoulder rehab'],
+   ['bss','Bulgarian split squat, two dumbbells','Bulgarsk split squat, to håndvægte',4,'4 × 8 per leg','4 × 8 pr. ben','hard','Same weight in both hands once the left arm feels normal.','Samme vægt i begge hænder når venstre arm føles normal.','bulgarian split squat dumbbell'],
+   ['hinge','Dumbbell RDL, both hands','Rumænsk dødløft, håndvægte',3,'3 × 10','3 × 10','hard','Hips back, flat back.','Hofterne bagud, lige ryg.','dumbbell romanian deadlift form'],
+   ['legcurl','Lying leg curl','Liggende hasecurl',3,'3 × 10','3 × 10','hard','Slow on the way down.','Langsomt på vej ned.','lying leg curl machine form'],
+   ['wallpush','Incline push-up, hands on a high bar','Skrå armstrækning, hænder på høj stang',3,'3 × 10','3 × 10','steady','Only once wall push-ups have been pain-free for 2 weeks. Lower the bar slowly over the weeks.','Først når armstrækninger mod væg har været smertefri i 2 uger. Sænk stangen gradvist over ugerne.','incline push up smith machine'],
+   ['carry','Farmer carry','Farmer walk',3,'3 × 30 m','3 × 30 m','steady','Moderate weight, same in both hands. Shoulders down and back.','Moderat vægt, ens i begge hænder. Skuldrene ned og tilbage.','farmer carry form'],
+   ['sideplank','Front plank on forearms','Planke på underarmene',3,'3 × 20–30 s','3 × 20–30 sek','steady','Only if it\'s pain-free in the left shoulder. Otherwise keep the right-side plank.','Kun hvis det er smertefrit i venstre skulder. Ellers fortsæt med sideplanke på højre.','forearm plank form'],
+   ['walk','Incline walk finisher','Gang på skrå afslutning',0,'15 min, brisk','15 min, rask tempo','steady','Steep incline.','Stejl hældning.','incline treadmill walk workout']]}
+];
+STAGES[0].A = S.A; STAGES[0].B = S.B;
+STAGES[0].when={en:'From 18 Dec',da:'Fra 18. dec'};STAGES[1].when={en:'From ~23 Dec',da:'Fra ~23. dec'};STAGES[2].when={en:'From ~13 Jan',da:'Fra ~13. jan'};
+const stageFor = w => w<=12?0:w<=16?1:2;
+Object.assign(MUS,{'Band external rotation, left':'delt:l,upback:l','Band internal rotation, left':'pec:l','Hack squat':'quads,glutes','Single-arm dumbbell RDL, right hand':'hams,glutes,lowback,forearm:r','Seated cable row, both arms, light':'lats:r,upback:r,lats:l,upback:l','Cable curl, both arms, light':'biceps:r,biceps:l','Rope pushdown, both arms, light':'triceps:r,triceps:l','Dead bug, arms pointing up':'abs,obliques','Band row, both arms':'upback:r,upback:l,delt:r,delt:l','Scaption to shoulder height':'delt:r,delt:l','Hip thrust machine':'glutes,hams','Hammer curl, both arms':'biceps:r,forearm:r,biceps:l,forearm:l','Trap bar deadlift':'glutes,hams,quads,lowback,forearm:r,forearm:l','Wall push-up':'pec:r,pec:l,triceps:r,triceps:l','Seated cable row, both arms':'lats:r,upback:r,lats:l,upback:l','Reverse lunge, dumbbells':'quads,glutes,hams','Half-kneeling Pallof press':'abs,obliques','Bulgarian split squat, two dumbbells':'quads,glutes','Dumbbell RDL, both hands':'hams,glutes,lowback','Incline push-up, hands on a high bar':'pec:r,pec:l,triceps:r,triceps:l','Farmer carry':'forearm:r,forearm:l,upback:r,upback:l,abs','Front plank on forearms':'abs,obliques'});
+Object.assign(MN.en,{pec:'Chest',delt:'Shoulder'}); Object.assign(MN.da,{pec:'Bryst',delt:'Skulder'});
+Object.assign(P,{
+ squat:{h:[42,24],l:'44,32 52,58 M52,58 68,62 64,86 M44,38 54,46',e:'<path d="M28,92 74,8 M30,30 52,34"/>'},
+ hinge:{h:[70,32],l:'66,38 44,54 M44,54 50,72 46,88 M62,42 62,66',e:'<path d="M52,68h20 M10,90h80"/>'},
+ bridge:{h:[14,50],l:'20,54 50,46 M50,46 66,58 68,80 M24,54 34,58',e:'<path d="M8,60h24 M12,60v22 M40,44h20 M8,84h86"/>'},
+ band:{h:[46,16],l:'46,24 46,56 M46,56 40,88 M46,56 52,88 M46,30 46,46 62,46',e:'<path d="M62,46 90,46 M90,26v64 M10,90h80"/>',warn:1},
+ raise:{h:[44,16],l:'44,24 44,56 M44,56 38,88 M44,56 50,88 M44,30 72,30',e:'<rect x="70" y="27" width="8" height="6" rx="1"/><path d="M10,90h80 M82,10v80" stroke-dasharray="3 4"/>'},
+ wallpush:{h:[60,22],l:'56,30 28,86 M54,34 68,42 78,32',e:'<path d="M82,8v84 M10,90h76"/>'},
+ carry:{h:[50,16],l:'50,24 50,56 M50,56 58,88 M50,56 42,88 M50,30 52,52',e:'<rect x="48" y="52" width="9" height="7" rx="1"/><path d="M10,90h80"/>'},
+ pallof:{h:[46,26],l:'46,34 46,62 M46,62 56,80 42,82 M46,40 72,40',e:'<path d="M72,40 92,40 M92,20v66 M10,84h86"/>'}
+});
+STAGES[0].sub={en:['Legs + right arm','Single leg + core'],da:['Ben + højre arm','Et-bens + core']};
+STAGES[1].sub={en:['Squat + light pull','Single leg + shoulder'],da:['Squat + let træk','Et-bens + skulder']};
+STAGES[2].sub={en:['Deadlift + push','Single leg + carry'],da:['Dødløft + pres','Et-bens + bære']};
+const fig = k => { const p=P[k]; return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#9fb3cc" stroke-width="2.5" stroke-linecap="round">${p.e}</g><path d="M${p.l}" fill="none" stroke="${p.warn?'#f5b83d':'#14b8a6'}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${p.h[0]}" cy="${p.h[1]}" r="7" fill="${p.warn?'#f5b83d':'#14b8a6'}"/></svg>`; };
+
+const store = {get(k,d){try{const v=localStorage.getItem('henrik.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('henrik.'+k,JSON.stringify(v))}catch(e){}}};
+let st = {lang:store.get('lang','en'),tab:store.get('tab',0),sess:store.get('sess','A'),pain:store.get('pain',0),sets:store.get('sets',{}),kg:store.get('kg',{}),log:store.get('log',[])};
+const save = () => { for (const k of ['lang','tab','sess','pain','sets','kg','log','stage','cleared']) store.set(k,st[k]); };
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days = Math.floor((Date.now()-SURGERY)/864e5);
+const week = Math.max(1,Math.floor(days/7)+1);
+const START = new Date('2026-12-18T00:00:00');
+const toStart = Math.ceil((START-Date.now())/864e5);
+const progWeek = Math.max(1,Math.floor((Date.now()-START)/(7*864e5))+1);
+const app = document.getElementById('app');
+st.cleared = store.get('cleared', {});
+const autoStage = () => (week>=17&&st.cleared[1]&&st.cleared[2])?2:(week>=13&&st.cleared[1])?1:0;
+st.stage = autoStage();
+let saved = false, clearArm = false, copied = false;
+
+function flagHtml(t){ const p=+st.pain; const [c,m]=p<=2?['ok',t.f0]:p<=4?['mon',t.f1]:['red',t.f2]; return `<div class="flag ${c}">${esc(m)}</div>`; }
+
+function train(t){
+  const da = st.lang==='da';
+  const SG = STAGES[st.stage];
+  const list = SG[st.sess].map((x,i)=>{
+    const id = st.stage+st.sess+i, done = st.sets[id]||[];
+    const sets = x[3] ? `<div class="row" style="margin-top:6px">${Array.from({length:x[3]},(_,j)=>`<button class="set${done[j]?' done':''}" data-set="${id}" data-j="${j}" aria-pressed="${!!done[j]}" aria-label="${t.sets} ${j+1}">${j+1}</button>`).join('')}<input class="kg" inputmode="decimal" placeholder="${t.kg}" data-kg="${id}" value="${esc(st.kg[id]||'')}" aria-label="${t.kg}"></div>` : '';
+    return `<div class="ex"><div class="pics">${fig(x[0])}${musMap(x[1])}</div><div><div class="nm">${esc(da?x[2]:x[1])}</div><div class="rx"><span class="pill p-${x[6]}">${t[x[6]]}</span>${esc(da?x[5]:x[4])}</div><div class="mus">${esc(musText(x[1],st.lang))}</div><p class="cue">${esc(da?x[8]:x[7])}</p><a class="vid" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x[9])}" target="_blank" rel="noopener">${t.watch}</a>${sets}</div></div>`;
+  }).join('');
+  const strip = `<div class="days stages">${STAGES.map((g,i)=>`<button data-stage="${i}" class="${i===st.stage?'on':''}">${g.tab[st.lang]}${i===autoStage()?' ✓':''}<small>${g.when[st.lang]}</small></button>`).join('')}</div>`;
+  const ok = !SG.gate || st.cleared[st.stage];
+  const gate = SG.gate ? `<div class="card gate"><p style="margin:0 0 10px">${esc(SG.gate[st.lang])}</p><button class="chk${ok?' on':''}" id="clr${st.stage}" data-clear="${st.stage}" aria-pressed="${ok}">${ok?'✓ ':''}${ok?t.cleared:t.notyet}</button>${week<SG.from?`<p class="note">${t.prev}${SG.from}.</p>`:''}</div>` : '';
+  const pre = toStart>0 ? `<div class="card gate"><h2>${esc(t.startT(toStart))}</h2><p style="margin:0">${esc(t.startP)}</p></div>` : '';
+  return `${pre}<h2 class="stl">${t.stageL}</h2>${strip}<h2 class="sname">${esc(SG.name[st.lang])}</h2>${gate}<div class="banner">${SG.banner[st.lang]}</div>
+  <div class="card"><h2>${t.check}</h2><label class="rng" for="pain">${t.pain} <output id="po">${st.pain}</output></label><input type="range" id="pain" min="0" max="10" value="${st.pain}"><div id="fl">${flagHtml(t)}</div></div>
+  <div class="days"><button data-sess="A" class="${st.sess==='A'?'on':''}">${t.sessA}<small>${SG.sub[st.lang][0]}</small></button><button data-sess="B" class="${st.sess==='B'?'on':''}">${t.sessB}<small>${SG.sub[st.lang][1]}</small></button></div>
+  <div class="card"><div class="legend"><span><i style="background:#14b8a6"></i>${t.mWork}</span><span><i style="background:#f5b83d"></i>${t.mLight}</span><span><i style="background:#5a2020;border:1.5px solid #ef5d5d"></i>${t.mProt}</span></div>${list}</div>
+  <button class="btn" id="fin">${saved?t.saved:t.finish}</button>
+  <div class="card"><p style="margin:0">${t.prog}</p></div><p class="note">${t.freq} ${t.vidnote}</p>`;
+}
+
+function recovery(t){
+  const pos = Math.min(98,Math.max(2,days/(30*7)*100));
+  const cur = week<=6?0:week<=12?1:week<=24?2:3;
+  const cols = ['#ef5d5d','#f5b83d','#14b8a6','#4ade80'];
+  const body = `<svg viewBox="0 0 120 240" role="img" aria-label="${esc(t.bodyT)}">
+   <circle cx="60" cy="22" r="14" fill="#26406a"/>
+   <rect x="52" y="34" width="16" height="10" fill="#26406a"/>
+   <path d="M34,46 60,46 60,82 38,82Z" fill="#14b8a6" opacity=".85"/>
+   <path d="M60,46 86,46 82,82 60,82Z" fill="#ef5d5d"/>
+   <path d="M38,82 82,82 80,118 40,118Z" fill="#14b8a6" opacity=".85"/>
+   <path d="M34,46 24,50 18,96 26,98 32,62Z" fill="#4ade80"/><path d="M18,96 14,132 22,134 26,98Z" fill="#4ade80"/>
+   <path d="M86,46 96,50 102,96 94,98 88,62Z" fill="#ef5d5d"/><path d="M102,96 106,132 98,134 94,98Z" fill="#f5b83d"/>
+   <path d="M40,118 80,118 78,140 42,140Z" fill="#4ade80"/>
+   <path d="M42,140 58,140 56,230 44,230Z" fill="#4ade80"/><path d="M62,140 78,140 76,230 64,230Z" fill="#4ade80"/>
+   <text x="30" y="238" font-size="9" fill="#9fb3cc" text-anchor="middle">R</text><text x="90" y="238" font-size="9" fill="#9fb3cc" text-anchor="middle">L</text>
+  </svg>`;
+  return `<div class="card"><h2>${t.recT}</h2>
+   <div class="tl"><div class="you" style="left:${pos}%">${t.you} · ${week}</div><div class="bar">${cols.map((c,i)=>`<span style="background:${c};opacity:${i===cur?1:.35}"></span>`).join('')}</div>
+   <div class="lab">${t.phases.map(p=>`<div><b>${esc(p[0].replace(/^\D+/,''))}</b></div>`).join('')}</div></div>
+   ${t.phases.map((p,i)=>`<div class="ph${i===cur?' now':''}"><h3>${esc(p[0])}: ${esc(p[1])}</h3><p>${esc(p[2])}</p></div>`).join('')}</div>
+  <div class="card"><h2>${t.bodyT}</h2><div class="map">${body}<ul class="key">
+   <li><i style="background:#4ade80"></i>${esc(t.k1)}</li><li><i style="background:#14b8a6"></i>${esc(t.k2)}</li><li><i style="background:#f5b83d"></i>${esc(t.k3)}</li><li><i style="background:#ef5d5d"></i>${esc(t.k4)}</li></ul></div></div>`;
+}
+
+function rules(t){
+  const SG=STAGES[st.stage];
+  return `<div class="card"><h2>${t.rulesT}: ${esc(SG.tab[st.lang])}</h2><ul class="rules">${SG.no[st.lang].map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+  <div class="card"><h2>${t.stopT}</h2><p style="margin:0">${esc(t.stop)}</p></div>
+  <div class="card" style="border-color:#6b2525"><h2 style="color:var(--red)">${t.redT}</h2><ul class="rules">${t.red.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`;
+}
+
+function logv(t){
+  if(!st.log.length) return `<div class="card"><h2>${t.logT}</h2><p class="empty">${t.none}</p></div>`;
+  return `<div class="card"><h2>${t.logT}</h2><table class="log"><thead><tr><th>${t.lD}</th><th>${t.lS}</th><th>${t.lP}</th><th>${t.lN}</th></tr></thead><tbody>
+   ${st.log.slice().reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.s)}</td><td class="n" style="color:${r.p>=3?'var(--red)':'inherit'}">${esc(r.p)}</td><td class="n">${esc(r.n)}</td></tr>`).join('')}</tbody></table>
+   <div class="row" style="margin-top:12px"><button class="btn ghost" id="cp">${copied?t.copied:t.copy}</button><button class="btn ghost" id="clr">${clearArm?t.sure:t.clear}</button></div></div>`;
+}
+
+function render(){
+  const t = L[st.lang];
+  document.documentElement.lang = st.lang;
+  document.getElementById('ttl').firstChild.textContent = t.title;
+  document.getElementById('sub').textContent = t.sub(week,progWeek,toStart);
+  document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===st.lang));
+  document.getElementById('tabs').innerHTML = t.tabs.map((n,i)=>`<button data-tab="${i}" class="${i===st.tab?'on':''}">${n}</button>`).join('');
+  app.innerHTML = [train,recovery,rules,logv][st.tab](t);
+}
+
+document.getElementById('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.lang=b.dataset.l;save();render();});
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tab=+b.dataset.tab;saved=false;save();render();window.scrollTo(0,0);});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return; const t=L[st.lang];
+  if(b.dataset.stage){st.stage=+b.dataset.stage;saved=false;save();render();return;}
+  if(b.dataset.clear){const k=b.dataset.clear;st.cleared[k]=!st.cleared[k];save();render();return;}
+  if(b.dataset.sess){st.sess=b.dataset.sess;saved=false;save();render();return;}
+  if(b.dataset.set){const id=b.dataset.set,j=+b.dataset.j;const a=st.sets[id]||[];a[j]=!a[j];st.sets[id]=a;b.classList.toggle('done',a[j]);b.setAttribute('aria-pressed',a[j]);save();return;}
+  if(b.id==='fin'){
+    const n=Object.entries(st.sets).filter(([k])=>k.startsWith(st.stage+st.sess)).reduce((s,[,a])=>s+a.filter(Boolean).length,0);
+    st.log.push({d:new Date().toISOString().slice(0,10),s:(st.stage+1)+st.sess,p:+st.pain,n});
+    for(const k of Object.keys(st.sets)) if(k.startsWith(st.stage+st.sess)) delete st.sets[k];
+    saved=true;save();render();return;
+  }
+  if(b.id==='cp'){
+    const txt='Henrik log\n'+st.log.map(r=>`${r.d}  Session ${r.s}  pain ${r.p}/10  sets ${r.n}`).join('\n');
+    const done=()=>{copied=true;render();setTimeout(()=>{copied=false;render();},1500);};
+    try{navigator.clipboard.writeText(txt).then(done,()=>{});}catch(err){}
+    return;
+  }
+  if(b.id==='clr'){ if(clearArm){st.log=[];clearArm=false;save();} else {clearArm=true;setTimeout(()=>{clearArm=false;if(st.tab===3)render();},3000);} render(); }
+});
+app.addEventListener('input',e=>{
+  if(e.target.id==='pain'){st.pain=+e.target.value;document.getElementById('po').textContent=st.pain;document.getElementById('fl').innerHTML=flagHtml(L[st.lang]);save();}
+  if(e.target.dataset.kg){st.kg[e.target.dataset.kg]=e.target.value;save();}
+});
+render();
+}
+</script>
+</body>
+</html>
