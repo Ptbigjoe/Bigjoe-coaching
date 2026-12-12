@@ -91,9 +91,28 @@ ul.rules{margin:0;padding-left:20px}ul.rules li{margin:6px 0}
 .legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 @media(max-width:520px){.map{grid-template-columns:1fr}.map svg{max-height:260px}.lab{font-size:11px}}
 @media(prefers-reduced-motion:no-preference){.set{transition:background .15s}}
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(120% 80% at 50% 30%,#1a2e4f 0%,#0b1628 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;transition:opacity .5s}
+#splash.out{opacity:0;pointer-events:none}
+#splash .logo{font-weight:700;letter-spacing:.02em;color:var(--teal);font-size:15px}
+#splash .who{font-size:clamp(44px,14vw,72px);font-weight:700;line-height:1;margin:4px 0 0}
+#splash .what{color:var(--mute);font-size:17px;max-width:22em}
+#splash .wk{margin-top:6px;font-weight:700;font-size:15px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+#splash .load{width:min(240px,70vw);height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:18px}
+#splash .load i{display:block;height:100%;width:0;background:var(--teal);border-radius:6px;animation:fill 1.6s ease-out forwards}
+#splash svg{width:120px;height:120px}
+@keyframes fill{to{width:100%}}
+@media(prefers-reduced-motion:reduce){#splash .load i{animation:none;width:100%}}
 </style>
 </head>
 <body>
+<div id="splash" role="status" aria-live="polite">
+  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#13233d" stroke="#14b8a6" stroke-width="3"/><circle cx="50" cy="28" r="9" fill="#14b8a6"/><path d="M50,38 50,64 M50,64 40,86 M50,64 60,86 M50,44 42,62 M50,44 66,52 68,36" fill="none" stroke="#14b8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="30" width="12" height="6" rx="2" fill="#eef4fb"/></svg>
+  <div class="logo">PT BIG JOE</div>
+  <h2 class="who">Henrik</h2>
+  <div class="what" id="spWhat">Shoulder comeback</div>
+  <div class="wk" id="spWk"></div>
+  <div class="load"><i></i></div>
+</div>
 <header>
   <div class="top">
     <h1 id="ttl">Henrik · Shoulder comeback<small id="sub"></small></h1>
@@ -437,6 +456,11 @@ app.addEventListener('input',e=>{
   if(e.target.dataset.kg){st.kg[e.target.dataset.kg]=e.target.value;save();}
 });
 render();
+{ const sp=document.getElementById('splash'); const da=st.lang==='da';
+  document.getElementById('spWhat').textContent = da?'Skulder-comeback · bygget af Joe':'Shoulder comeback · built by Joe';
+  document.getElementById('spWk').textContent = toStart>0 ? (da?`Starter om ${toStart} dag${toStart===1?'':'e'}`:`Starts in ${toStart} day${toStart===1?'':'s'}`) : (da?`Programuge ${progWeek} · Lad os gå`:`Program week ${progWeek} · Let's go`);
+  let gone=false; const hide=()=>{ if(gone) return; gone=true; sp.classList.add('out'); setTimeout(()=>sp.remove(),600); };
+  sp.addEventListener('click',hide); setTimeout(hide, matchMedia('(prefers-reduced-motion: reduce)').matches?700:1900); }
 }
 </script>
 </body>
